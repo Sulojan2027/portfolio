@@ -94,7 +94,7 @@
       count.textContent = (index + 1) + ' / ' + slides.length;
     }
 
-    function open(card) {
+    function open(card, button) {
       var tpl = card.querySelector('template.work-detail');
       if (!tpl) return;
       var frag = tpl.content.cloneNode(true);
@@ -112,7 +112,7 @@
       var title = content.querySelector('h3');
       if (title) title.id = 'work-dialog-title';
 
-      opener = card.querySelector('.work-card__open');
+      opener = button;
       root.classList.add('modal-open');
       dialog.showModal();
       dialog.scrollTop = 0;
@@ -120,8 +120,9 @@
     }
 
     document.querySelectorAll('.work-card').forEach(function (card) {
-      var button = card.querySelector('.work-card__open');
-      if (button) button.addEventListener('click', function () { open(card); });
+      card.querySelectorAll('.work-card__open').forEach(function (button) {
+        button.addEventListener('click', function () { open(card, button); });
+      });
     });
 
     prev.addEventListener('click', function () { show(index - 1); });
