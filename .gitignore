@@ -4,3 +4,11 @@ images/archive/MyImage.jpeg
 images/projects/_originals/
 # Original photo with GPS location data; images/profile-portrait.jpg is the stripped crop
 myimg.jpeg
+
+# LaTeX build files for the CV
+resume/*.aux
+resume/*.log
+resume/*.fls
+resume/*.fdb_latexmk
+resume/*.out
+resume/*.synctex.gz
